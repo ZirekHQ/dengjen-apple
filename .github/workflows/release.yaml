@@ -1,7 +1,8 @@
 name: Release
 
 # Builds, signs with a Developer ID, notarizes and publishes Dengjen.dmg when a vX.Y.Z tag is pushed.
-# Needs these repository secrets:
+# Needs these secrets in the `release` environment, which allows only `main` and vX.Y.Z tags and
+# waits for a maintainer's approval:
 #   APPLE_TEAM_ID                  the 10-character team ID
 #   APPLE_DEVELOPER_ID_P12         base64 of the "Developer ID Application" certificate and key (.p12)
 #   APPLE_DEVELOPER_ID_P12_PASSWORD
@@ -20,6 +21,7 @@ jobs:
   dmg:
     runs-on: macos-latest
     timeout-minutes: 120
+    environment: release
     permissions:
       contents: write
     env:

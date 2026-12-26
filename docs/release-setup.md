@@ -1,6 +1,6 @@
 # Set up signed releases
 
-`.github/workflows/release.yaml` signs the app with a Developer ID, notarizes it and publishes `Dengjen.dmg` when a `vX.Y.Z` tag is pushed. It needs an Apple Developer Program membership and six repository secrets. You do these steps once.
+`.github/workflows/release.yaml` signs the app with a Developer ID, notarizes it and publishes `Dengjen.dmg` when a `vX.Y.Z` tag is pushed. It needs an Apple Developer Program membership and six secrets in the `release` environment. You do these steps once.
 
 ## 1. Join the Apple Developer Program
 
@@ -21,9 +21,9 @@ At <https://appstoreconnect.apple.com/access/integrations/api>, create a team ke
 
 At <https://developer.apple.com/account/resources/identifiers/list/applicationGroup>, register `<TeamID>.io.github.zirekhq.dengjen`. On macOS a Developer ID app may use a team-prefixed group without a provisioning profile. Registering the group anyway keeps the identifier reserved.
 
-## 5. Add the repository secrets
+## 5. Add the environment secrets
 
-In this repository, open Settings, then Secrets and variables, then Actions, and add:
+In this repository, open Settings, then Environments, then `release`, and add these as environment secrets. Do not add them to the repository or the organization: any branch could then read them.
 
 | Secret | Value |
 |---|---|
@@ -39,6 +39,6 @@ Delete the local `.p12` and `.p8` copies once they are stored in a password mana
 ## 6. Cut a release
 
 1. Make `libdengjen.lock` point at a dengjen release (`source=release`, `version`, and the `sha256` from that release's `SHA256SUMS-apple.txt`).
-2. Run the Release workflow by hand first (Actions, Release, Run workflow). It builds, signs and notarizes, and uploads the DMG as a workflow artifact without publishing anything.
+2. Run the Release workflow by hand first (Actions, Release, Run workflow). Run it from `main` and approve the `release` environment. It builds, signs and notarizes, and uploads the DMG as a workflow artifact without publishing anything.
 3. Run the [VoiceOver check](voiceover-check.md) on that DMG.
-4. Tag and push: `git tag -a v0.1.0 -m "Dengjen for macOS 0.1.0" && git push origin v0.1.0`. The workflow then attaches the DMG and `SHA256SUMS.txt` to a GitHub Release.
+4. Tag and push: `git tag -a v0.1.0 -m "Dengjen for macOS 0.1.0" && git push origin v0.1.0`. After a maintainer approves the run, the workflow attaches the DMG and `SHA256SUMS.txt` to a GitHub Release.
